@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maths Dojo 算数道場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+<div class="bg"><div class="rays"></div><div class="dots"></div><span class="k k1">算</span><span class="k k2">数</span><span class="k k3">道</span><span class="k k4">場</span></div>
+<header id="top"><button class="brand" data-go="home"><b>MATHS</b> DOJO<small class="jp">算数道場</small></button><div class="chips"><span id="nameChip"></span><span id="xpChip"></span><button id="muteBtn" aria-label="Toggle sound">🔊</button></div></header>
+<main>
+ <section id="home" class="screen">
+  <div class="banner big"><img src="images/banner.jpg" alt="Maths Dojo 算数道場"></div>
+  <div class="enterbar card"><div class="sub2">MATHS DOJO · TRAIN YOUR BRAIN, NINJA!</div><div class="namebox"><input id="nameIn" placeholder="Your ninja name…" maxlength="16" autocomplete="off"><button class="btn red big" id="startBtn">ENTER ▶</button></div></div>
+  <h2 class="title t-m" style="margin:10px 0 18px">CHOOSE YOUR MISSION</h2><div class="topics" id="topics"></div>
+ </section>
+
+ <section id="topic" class="screen" hidden>
+  <div class="topic-top"><div><div class="ph"><button class="back" id="tBack">◀ HOME</button><div><div class="title t-xl t-y jp" id="tKj">小数</div><h2 class="title t-m" style="margin-top:6px" id="tTitle">CHAPTER 7 · DECIMALS</h2></div></div>
+   <div class="chips2" id="tChips"></div></div>
+   <img class="topic-hero" src="images/hero.png" alt="Decimal Dojo hero" draggable="false"></div>
+  <div class="stations" id="stations"></div>
+  <h2 class="title t-m" style="margin:34px 0 14px">STICKER BOOK <span class="t-y" id="bookN"></span></h2><div class="book" id="book"></div>
+ </section>
+
+ <section id="learn" class="screen" hidden>
+  <div class="ph"><button class="back" data-go="topic">◀ BACK</button><h2 class="title t-m" id="lTitle"></h2><div class="dotsnav" id="lDots"></div></div>
+  <div class="learn-grid"><div class="stage" id="lStage"></div><aside class="coach"><div id="lChar" class="bobber"></div><div class="bubble" id="lText"></div></aside></div>
+  <div class="navbar"><button class="btn cream" id="lPrev">◀ BACK</button><button class="btn red big" id="lNext">NEXT ▶</button></div>
+ </section>
+
+ <section id="problems" class="screen" hidden>
+  <div class="ph"><button class="back" data-go="topic">◀ BACK</button><h2 class="title t-m">WORD PROBLEMS <span class="jp">問</span></h2><div class="tabs" id="pTabs"></div></div>
+  <div class="prob-grid"><div class="card" id="pBody"></div><div id="pWb"></div></div>
+ </section>
+
+ <section id="practice" class="screen" hidden>
+  <div id="pMenu"><div class="ph"><button class="back" id="pBack">◀ BACK</button><h2 class="title t-l t-y">PRACTICE DOJO <span class="jp">修行</span></h2></div><p class="title t-m" style="font-size:1.1rem;-webkit-text-stroke-width:4px;margin-bottom:18px">Score 8/10 to earn each belt!</p><div class="belts" id="pBelts"></div></div>
+  <div id="pGame" hidden>
+   <div class="hud"><span class="pill" id="pBeltName"></span><span class="pill" id="pQ"></span><div class="prog"><i id="pProg"></i></div><span class="pill" id="pCombo"></span><button class="btn sm cream" id="pQuit">✖ QUIT</button></div>
+   <div class="arena" id="pArena"><div class="hero2 bobber" id="pHero"></div><div class="qbox" id="pCard" style="justify-self:center"></div><div class="dmy" id="pDummy"></div></div>
+   <div id="pFb" style="max-width:640px;margin:14px auto"></div>
+  </div>
+  <div id="pDone" hidden class="center" style="text-align:center"><div id="dBanner"></div><div id="dChar" class="bobber" style="display:flex;justify-content:center"></div><div class="stars title t-y" id="dStars"></div><div class="title t-xl" id="dScore"></div><div class="fb good" style="max-width:520px;margin:14px auto" id="dMsg"></div><div class="row center"><button class="btn red big" id="dAgain">AGAIN ↺</button><button class="btn teal" id="dMenu">BELTS</button><button class="btn red" id="dPdf">📄 DOWNLOAD PDF</button><button class="btn cream" id="dSlow">😵 SLOW IT DOWN</button></div></div>
+ </section>
+
+ <section id="help" class="screen" hidden>
+  <div class="ph"><button class="back" id="hBack">◀ BACK</button><h2 class="title t-m" id="hTitle"></h2></div>
+  <div class="hsteps" id="hSteps"></div>
+  <div class="learn-grid"><div class="card"><div class="hbox" id="hBox"></div></div><aside class="coach"><div id="hChar" class="bobber"></div><div class="bubble" id="hText"></div></aside></div>
+  <div class="navbar"><span></span><button class="btn red big" id="hNext">NEXT STEP ▶</button></div>
+ </section>
+</main>
+<button class="btn red helpfab" id="helpBtn" hidden>😵 TOO HARD?</button>
+<div id="stkPop" hidden><div class="sp-card"><div class="title t-l t-y">NEW STICKER!</div><img id="stkImg" alt=""><div class="sp-why" id="stkWhy"></div><button class="btn red big" id="stkOk">AWESOME! ▶</button></div></div>
+<script src="js/lib/html2canvas.min.js"></script>
+<script src="js/lib/jspdf.umd.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/problems.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/help.js"></script>
+<script src="js/ch1.js"></script>
+<script src="js/ch2.js"></script>
+<script src="js/ch3.js"></script>
+<script src="js/ch4.js"></script>
+<script src="js/ch5.js"></script>
+<script src="js/ch6.js"></script>
+<script src="js/ch8.js"></script>
+<script src="js/ch9.js"></script>
+<script src="js/ch10.js"></script>
+<script src="js/ch11.js"></script>
+<script src="js/ch12.js"></script>
+<script src="js/ch13.js"></script>
+<script src="js/ch14.js"></script>
+<script src="js/ch15.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
