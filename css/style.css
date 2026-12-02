@@ -342,4 +342,4 @@ body[data-ch="11"]:is([data-screen=learn],[data-screen=help],[data-screen=proble
 body[data-ch="12"]:is([data-screen=learn],[data-screen=help],[data-screen=problems],[data-screen=practice]){background:#4aa8ec url(../images/ch12_bg.jpg) center/cover fixed}
 body[data-ch="13"]:is([data-screen=learn],[data-screen=help],[data-screen=problems],[data-screen=practice]){background:#d5d7e3 url(../images/ch13_bg.jpg) center/cover fixed}
 body[data-ch="14"]:is([data-screen=learn],[data-screen=help],[data-screen=problems],[data-screen=practice]){background:#3a1a8a url(../images/ch14_bg.jpg) center/cover fixed}
-body[data-ch="15"]:is([data-screen=learn],[data-screen=help],[data-screen=problems],[data-screen=practice]){background:#4ab4f0 url(../images/ch15_bg.jpg) center/cover fixed}
+body[data-ch="15"]:is([data-screen=learn],[data-screen=help],[data-screen=problems],[data-screen=practice]){background:#4ab4f0 url(../images/ch15_bg.jpg) center/cover fixed}#dNinjaNote:empty{display:none}
