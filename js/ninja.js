@@ -21,9 +21,8 @@ const Ninja=(()=>{
 #nj .rob img{height:min(30vh,240px);width:auto}
 #nj .njt{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;height:var(--d);min-width:var(--d);padding:0 20px;border-radius:999px;font-weight:900;color:#fff;font-size:var(--fs);border:6px solid #17111f;box-shadow:0 7px 0 rgba(0,0,0,.4),inset 0 -9px 0 rgba(0,0,0,.2),inset 0 9px 0 rgba(255,255,255,.35);text-shadow:0 3px 0 rgba(0,0,0,.5);will-change:transform;white-space:nowrap;pointer-events:none}
 #nj .njt.pic{border:none;box-shadow:none;background-color:transparent!important;background-size:100% 100%;background-repeat:no-repeat;background-position:center;border-radius:0}
-#nj .njt.bomb.pic{background-size:contain}
+#nj .njt.bombp{background-size:contain!important;filter:drop-shadow(0 0 14px rgba(255,50,50,.7))}
 #nj .njt.bomb{background:radial-gradient(circle at 35% 30%,#555,#111 70%)!important;border-color:#ff3b3b;box-shadow:0 0 28px 6px rgba(255,60,60,.65);font-size:calc(var(--d)*.55)}
-#nj .njt.bomb.pic{box-shadow:none}
 #nj .fl{position:absolute;left:0;top:0;font-weight:900;font-size:clamp(1.4rem,4vw,2.4rem);-webkit-text-stroke:3px #17111f;paint-order:stroke fill;pointer-events:none;z-index:6;white-space:nowrap}
 #nj .flash{position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0}
 #nj .panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;background:rgba(11,7,32,.86);z-index:10;padding:20px}
@@ -40,13 +39,13 @@ const Ninja=(()=>{
   const fmt=v=>String(parseFloat((+v).toFixed(6)));
   /* ----- generic "rule rounds" (number ninja) ----- */
   const RULES=[
-    ()=>{const k=pick([2,3,4,5,6,7,8,9]);return{t:`Slice the multiples of ${k}`,pool:()=>rnd(2,k*12),ok:n=>n%k===0}},
-    ()=>({t:'Slice the EVEN numbers',pool:()=>rnd(1,99),ok:n=>n%2===0}),
-    ()=>({t:'Slice the ODD numbers',pool:()=>rnd(1,99),ok:n=>n%2===1}),
-    ()=>{const N=pick([12,18,24,30,36,48]);return{t:`Slice the factors of ${N}`,pool:()=>rnd(1,N+6),ok:n=>N%n===0}},
-    ()=>{const X=pick([30,40,50,60,70]);return{t:`Slice numbers BIGGER than ${X}`,pool:()=>rnd(X-25,X+30),ok:n=>n>X}},
-    ()=>({t:'Slice the SQUARE numbers',pool:()=>rnd(1,100),ok:n=>Number.isInteger(Math.sqrt(n))}),
-    ()=>{const a=rnd(3,9),b=rnd(3,9);return{t:`Slice the answer to ${a} × ${b}`,pool:()=>pick([a*b,a*b+a,a*b-b,a*b+1,a*b-1,(a+1)*b,a*(b+1),a+b]),ok:n=>n===a*b}}
+    ()=>{const k=pick([2,5,10]);return{t:`Slice the multiples of ${k}`,pool:()=>rnd(2,k*8),ok:n=>n%k===0}},
+    ()=>({t:'Slice the EVEN numbers',pool:()=>rnd(1,40),ok:n=>n%2===0}),
+    ()=>({t:'Slice the ODD numbers',pool:()=>rnd(1,40),ok:n=>n%2===1}),
+    ()=>{const N=pick([10,12,18,20]);return{t:`Slice the factors of ${N}`,pool:()=>rnd(1,N+4),ok:n=>N%n===0}},
+    ()=>{const X=pick([20,30,50]);return{t:`Slice numbers BIGGER than ${X}`,pool:()=>rnd(X-18,X+25),ok:n=>n>X}},
+    ()=>({t:'Slice the SQUARE numbers',pool:()=>pick([1,4,9,16,25,2,3,5,6,7,8,10,12,15,18,20]),ok:n=>Number.isInteger(Math.sqrt(n))}),
+    ()=>{const a=rnd(2,5),b=rnd(2,6);return{t:`Slice the answer to ${a} × ${b}`,pool:()=>pick([a*b,a*b+a,a*b-b,a*b+1,a*b-1,a+b,a*b+2]),ok:n=>n===a*b}}
   ];
 
   function play(opts,done){
@@ -63,7 +62,7 @@ const Ninja=(()=>{
 
     /* ---- state ---- */
     let score=0,combo=0,tLeft=TIME,run=false,toks=[],parts=[],trail=[],mode='q',round=0,rule=null,ruleT=0,spawnT=0,qWait=0,cur=null,qLeft=0,last=null,raf=0,lastT=0,lastTrail=null,ended=false,robT=0;
-    const D=()=>Math.max(78,Math.min(124,Math.min(W,H)*.17)),G=()=>H*0.72;
+    const D=()=>Math.max(78,Math.min(124,Math.min(W,H)*.17)),G=()=>H*0.3;
 
     function flash(c){const f=$('#njF',root);f.style.background=c;f.animate([{opacity:.55},{opacity:0}],{duration:380})}
     function float(x,y,t,c){const e=document.createElement('div');e.className='fl';e.textContent=t;e.style.color=c;e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;root.append(e);e.animate([{opacity:1,transform:`translate(${x}px,${y}px) translate(-50%,-50%) scale(.6)`},{opacity:1,transform:`translate(${x}px,${y-30}px) translate(-50%,-50%) scale(1.15)`,offset:.25},{opacity:0,transform:`translate(${x}px,${y-110}px) translate(-50%,-50%) scale(1)`}],{duration:900,easing:'ease-out'}).onfinish=()=>e.remove()}
@@ -76,8 +75,8 @@ const Ninja=(()=>{
     /* ---- tokens ---- */
     function spawn(html,o={}){
       const d=D(),e=document.createElement('div'),bomb=!!o.bomb,ci=o.ci??rnd(0,4),vis=tx(html).length;
-      e.className='njt'+(bomb?' bomb':'');e.style.setProperty('--d',d+'px');e.style.setProperty('--fs',Math.max(.95,Math.min(2.2,d/46-Math.max(0,vis-3)*.13))+'rem');
-      if(bomb){e.innerHTML=img['ninja_bomb.png']?'':'💣';if(img['ninja_bomb.png']){e.classList.add('pic');e.style.backgroundImage='url(images/ninja_bomb.png)'}}
+      const bi=bomb&&img['ninja_bomb.png'];e.className='njt'+(bomb&&!bi?' bomb':'')+(bi?' pic bombp':'');e.style.setProperty('--d',d+'px');e.style.setProperty('--fs',Math.max(.95,Math.min(2.2,d/46-Math.max(0,vis-3)*.13))+'rem');
+      if(bomb){e.innerHTML=bi?'':'💣';if(bi)e.style.backgroundImage='url(images/ninja_bomb.png)'}
       else{e.innerHTML=html;if(img[`ninja_orb_${ci+1}.png`]){e.classList.add('pic');e.style.backgroundImage=`url(images/ninja_orb_${ci+1}.png)`}else e.style.background=`radial-gradient(circle at 35% 28%,${COL[ci][0]},${COL[ci][1]} 85%)`}
       root.insertBefore(e,$('.hud',root));
       const x0=o.x??(W*(.12+Math.random()*.76)),h=H*(.62+Math.random()*.22),vy=-Math.sqrt(2*G()*h),air=2*Math.abs(vy)/G(),tx2=W*(.2+Math.random()*.6);
@@ -99,20 +98,20 @@ const Ninja=(()=>{
     /* ---- rounds ---- */
     const ban=(h,s)=>{const b=$('#njB',root);b.hidden=false;b.innerHTML=(s?`<small>${s}</small>`:'')+h};
     function newQ(){
-      let q=null;for(let i=0;i<14&&!q;i++){let c;try{c=gen.make(pick([belt,belt,Math.max(1,belt-1)]),last)}catch(e){continue}
-        if(!c||/<svg|<img|blk|class="blocks|grid/i.test(c.html)||tx(c.html).length<2||tx(c.html).length>95)continue;
-        if(c.kind==='mc'&&c.opts.every(o=>tx(o).length>0&&tx(o).length<=16))q=c;
-        else if(c.kind==='num'&&isFinite(+c.ans))q=c}
+      let q=null;for(let i=0;i<14&&!q;i++){let c;try{c=gen.make(pick([1,1,1,Math.max(1,belt-1)]),last)}catch(e){continue}
+        if(!c||/<svg|<img|blk|class="blocks|grid/i.test(c.html)||tx(c.html).length<2||tx(c.html).length>70)continue;
+        if(c.kind==='mc'&&c.opts.every(o=>tx(o).length>0&&tx(o).length<=8))q=c;
+        else if(c.kind==='num'&&isFinite(+c.ans)&&String(c.ans).length<=3)q=c}
       if(!q){startRule();return}
       last=q.type;let opts,ans;
       if(q.kind==='mc'){opts=q.opts;ans=q.ans}else{const a=+q.ans,c=[a+1,a-1,a+10,a-10,a*2,a+.1,a-.1,a+100,a+2].map(fmt).filter(v=>+v>=0&&+v!==a&&isFinite(+v));opts=[fmt(a),...shuffle(c).slice(0,3)];opts=shuffle(opts);ans=opts.indexOf(fmt(a))}
       cur={done:false};ban(q.html.replace(/<br\s*\/?>/gi,' '),'SLICE THE RIGHT ANSWER');
       const xs=shuffle([.14,.38,.62,.86]);
-      const my=cur;opts.forEach((o,i)=>setTimeout(()=>{if(run&&cur===my&&!my.done&&mode==='q'){const t=spawn(o,{ok:i===ans,x:W*xs[i],ci:i});if(i===ans)my.okTok=t}},i*260));
+      const my=cur;opts.forEach((o,i)=>setTimeout(()=>{if(run&&cur===my&&!my.done&&mode==='q'){const t=spawn(o,{ok:i===ans,x:W*xs[i],ci:i});if(i===ans)my.okTok=t}},i*650));
       if(Math.random()<.4)setTimeout(()=>{if(run&&cur&&!cur.done&&mode==='q')spawn('',{bomb:true,x:W*(.2+Math.random()*.6)})},500+Math.random()*700);
       cur.t=0;
     }
-    function startRule(){mode='r';rule=pick(RULES)();ruleT=16;spawnT=.3;ban(rule.t,'NUMBER NINJA');flash('#ffd23f')}
+    function startRule(){mode='r';rule=pick(RULES)();ruleT=20;spawnT=.3;ban(rule.t,'NUMBER NINJA');flash('#ffd23f')}
     function nextRound(){round++;if(round%4===0){startRule()}else{mode='q';newQ()}}
 
     /* ---- input ---- */
@@ -131,8 +130,8 @@ const Ninja=(()=>{
         if(tLeft<=0)return end();
         if(robT>0){robT-=dt;if(robT<=0)setRob('happy')}
         if(mode==='r'){ruleT-=dt;spawnT-=dt;
-          if(spawnT<=0){spawnT=.45+Math.random()*.4;const r=Math.random();
-            if(r<.14)spawn('',{bomb:true});else{let n,tries=0,want=Math.random()<.5;do{n=rule.pool();tries++}while(rule.ok(n)!==want&&tries<40);spawn(String(n),{ok:rule.ok(n)})}}
+          if(spawnT<=0){spawnT=1.1+Math.random()*.6;const r=Math.random();
+            if(r<.12)spawn('',{bomb:true});else{let n,tries=0,want=Math.random()<.5;do{n=rule.pool();tries++}while(rule.ok(n)!==want&&tries<40);spawn(String(n),{ok:rule.ok(n)})}}
           if(ruleT<=0){clearWave();toks=[];nextRoundDelay()}}
         else if(cur){if(cur.done){qWait-=dt;if(qWait<=0){cur=null;nextRound()}}else{
           if(cur.okTok&&cur.okTok.dead){cur.done=true;combo=0;setCombo();float(W/2,H*.5,'MISSED!','#ff8aa8');clearWave();qWait=.7}}}
